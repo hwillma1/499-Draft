@@ -179,7 +179,16 @@ class AppleJuiceProductionLine:
         }
 
         # Maximum tank leakage at 100% severity
-        self.raw_tank_max_leak_lpm = 2.0
+        self.raw_tank_max_leak_lpm = 60.0
+        self.leaked_juice_l = 0.0
+
+        # Isolation valves: None, or the stage number being held.
+        # Every transfer at or before that stage is stopped.
+        # 0 washer, 1 crusher, 2 press, 3 raw tank/filter, 4 pasteurizer
+        self.hold_stage = None
+
+        # Flows measured during the most recent step (used by sensors)
+        self.last_step = {}
 
         # Maximum pasteurizer temperature reduction
         # at 100% severity
@@ -457,6 +466,9 @@ class AppleJuiceProductionLine:
 
         washer_capacity_kg *= (1.0 - washer_fault_severity)
 
+        if self._held(0):
+            washer_capacity_kg = 0.0
+
 
         requested_kg = min(
             receiving_capacity_kg,
@@ -491,7 +503,7 @@ class AppleJuiceProductionLine:
         )
 
         crusher_result = self.crusher.process(
-            incoming_kg=self.clean_apples_inventory_kg,
+            incoming_kg=(0.0 if self._held(1) else self.clean_apples_inventory_kg),
             time_step_s=dt,
             degradation=crusher_fault_severity
         )
@@ -588,7 +600,7 @@ class AppleJuiceProductionLine:
 
             # Process apple mash using degraded yield
             press_result = self.press.process(
-                incoming_kg=permitted_mash_kg,
+                incoming_kg=(0.0 if self._held(2) else permitted_mash_kg),
                 time_step_s=dt,
                 blockage=press_blockage_severity
             )
@@ -737,6 +749,18 @@ class AppleJuiceProductionLine:
         else:
             requested_filter_l = 0.0
 
+        # Clogging restricts whatever flow was being requested
+        requested_filter_l = min(
+            requested_filter_l,
+            min(self.raw_juice_tank.volume_l, tank_inflow_l
+                if self.raw_juice_tank.get_level_pct() < self.raw_juice_target_level_pct
+                else filter_capacity_this_step_l)
+        )
+        if filter_clogging_severity:
+            requested_filter_l *= (1.0 - filter_clogging_severity)
+        if self._held(3):
+            requested_filter_l = 0.0
+
         # Process raw juice through FL-01
         filter_result = self.filter.process(
             incoming_l=requested_filter_l,
@@ -755,13 +779,6 @@ class AppleJuiceProductionLine:
         actual_filter_flow_lpm = (
             dispatched_l / dt * 60.0
             if dt > 0 else 0.0
-        )
-
-        print(
-            f"[Time: {self.simulation_time_s:.0f}s] "
-            f"Fault: {self.active_faults.get('FILTER_CLOGGING', 0):.2f} | "
-            f"Filter Flow: {actual_filter_flow_lpm:.3f} L/min | "
-            f"TK-01 Level: {self.raw_juice_tank.get_level_pct():.2f}%"
         )
 
         # Ensure the tank and filter agree on transfer
@@ -836,6 +853,16 @@ class AppleJuiceProductionLine:
             available_for_new_input_l,
             pasteurizer_feed_limit_l
         )
+
+        if self._held(4):
+            requested_pasteurization_l = 0.0
+
+        # TK-01 leak: juice is lost from the tank itself
+        leak_l = self.raw_juice_tank.dispatch(
+            self.raw_tank_max_leak_lpm
+            * self.active_faults.get("RAW_TANK_LEAK", 0.0) * dt / 60.0
+        )
+        self.leaked_juice_l += leak_l
 
         # Advance HX-01 and process available input
         pasteurizer_result = self.pasteurizer.process(
@@ -937,7 +964,20 @@ class AppleJuiceProductionLine:
                 elif fill_result["bottle_rejected"]:
                     self.rejected_bottled_juice_kg += bottled_mass_kg
         
+        self.last_step = {
+            "washer_kg": incoming_apples_kg,
+            "crusher_kg": crusher_result["processed_kg"],
+            "press_kg": press_result["processed_kg"],
+            "press_juice_kg": press_result["juice_kg"],
+            "tank_in_l": tank_inflow_l,
+            "tank_out_l": filter_result["processed_l"],
+            "temperature_c": process_temperature_c,
+        }
+
         self.simulation_time_s += dt
+
+    def _held(self, stage):
+        return self.hold_stage is not None and stage <= self.hold_stage
         
     def get_status(self):
         """
@@ -1017,6 +1057,9 @@ class AppleJuiceProductionLine:
             ),
 
             "active_faults": self.active_faults.copy(),
+
+            "hold_stage": self.hold_stage,
+            "leaked_juice_l": round(self.leaked_juice_l, 3),
 
             # Receiving and washing
             "receiving": self.receiving.get_status(),
