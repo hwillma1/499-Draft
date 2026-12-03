@@ -5,6 +5,9 @@ from datetime import datetime, timezone
 
 from flask import Flask, jsonify, request
 from simulation.production_line import AppleJuiceProductionLine
+from simulation.ml_models import train_and_evaluate
+from simulation.monitor import FaultMonitor
+from simulation.sensors import prime
 
 
 # ----------------------------------------
@@ -25,35 +28,11 @@ shutdown_event = threading.Event()
 # Track simulation errors for debugging.
 last_simulation_error = None
 
-# ----------------------------------------
-# AI Integration Storage
-# ----------------------------------------
-
-ai_lock = threading.RLock()
-
-latest_ai_predictions = {
-    "model_status": "not_connected",
-    "model_name": None,
-    "model_version": None,
-    "predictions": [],
-    "updated_at_utc": None
-}
-
-latest_ai_evaluation = {
-    "model_status": "not_connected",
-    "model_name": None,
-    "model_version": None,
-    "data_source": "not_available",
-    "evaluation_samples": None,
-    "confusion_matrix": None,
-    "metrics": {
-        "accuracy": None,
-        "precision": None,
-        "recall": None,
-        "f1_score": None
-    },
-    "updated_at_utc": None
-}
+# Trained at startup from simulated runs (takes a little while)
+print("Training fault detection models...")
+models, evaluation = train_and_evaluate()
+monitor = FaultMonitor(line, models, evaluation)
+primed = False
 
 # ----------------------------------------
 # Background simulation loop
@@ -68,6 +47,7 @@ def run_simulation():
             try:
                 if line.state == "RUNNING":
                     line.update()
+                    monitor.step()
 
             except Exception as error:
                 last_simulation_error = str(error)
@@ -119,7 +99,13 @@ def start_production():
                 "state": line.state
             })
 
-        line.start()
+        global primed
+        if not primed:
+            prime(line)
+            primed = True
+        else:
+            line.start()
+        monitor.reset()
         last_simulation_error = None
 
         return jsonify({
@@ -233,6 +219,7 @@ def stop_production():
     with simulation_lock:
 
         line.stop()
+        monitor.stop()
 
         return jsonify({
             "success": line.state == "STOPPED",
@@ -256,26 +243,45 @@ def health_check():
 
 
 # ----------------------------------------
-# AI Predictions Endpoint
+# Fault monitoring and model endpoints
 # ----------------------------------------
 
-@app.get("/api/ai/predictions")
-def get_ai_predictions():
+@app.get("/api/monitor")
+def get_monitor():
+    with simulation_lock:
+        return jsonify(monitor.status())
 
-    with ai_lock:
-        return jsonify(latest_ai_predictions)
-
-
-# ----------------------------------------
-# AI Model Evaluation Endpoint
-# ----------------------------------------
 
 @app.get("/api/ai/evaluation")
 def get_ai_evaluation():
+    return jsonify(evaluation)
 
-    with ai_lock:
-        return jsonify(latest_ai_evaluation)
 
+@app.post("/api/monitor/accept")
+def accept_fix():
+    with simulation_lock:
+        return jsonify({"success": monitor.accept()})
+
+
+@app.post("/api/monitor/dismiss")
+def dismiss_alert():
+    with simulation_lock:
+        return jsonify({"success": monitor.dismiss()})
+
+
+@app.post("/api/monitor/settings")
+def monitor_settings():
+    data = request.get_json(silent=True) or {}
+    try:
+        with simulation_lock:
+            monitor.settings(
+                model=data.get("model"),
+                random_faults=data.get("random_faults"),
+                interval_s=data.get("interval_s"),
+            )
+    except (ValueError, TypeError) as error:
+        return jsonify({"success": False, "error": str(error)}), 400
+    return jsonify({"success": True})
 
 
 # ----------------------------------------
