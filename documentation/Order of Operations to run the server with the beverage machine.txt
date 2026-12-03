@@ -1,0 +1,18 @@
+Order of Operations: 
+VSCode:
+     1. Start the Python server 
+          Command: python simulation/bridge.py
+     2. New terminal
+	     Command: node-red.cmd
+	3. Open Server
+	     Use This: http://127.0.0.1:1880
+     4. New Terminal 
+          Command: Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/api/start
+     5. Same Terminal:
+          Command: Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/api/start
+     6. Sensor Data: 
+          Invoke-RestMethod http://127.0.0.1:5000/api/status
+     
+
+
+

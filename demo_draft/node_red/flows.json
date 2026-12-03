@@ -1,0 +1,380 @@
+[
+    {
+        "id": "fd4e485a5f664ca2",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ba98b62d64e90adc",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "a1e6efb352a0cf31",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "71b1b6c0c5ea9e67",
+        "type": "ui-page",
+        "name": "Apple Juice HMI",
+        "ui": "ba98b62d64e90adc",
+        "path": "/apple-juice",
+        "icon": "factory",
+        "layout": "grid",
+        "theme": "a1e6efb352a0cf31",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "13144e971df7f6ad",
+        "type": "ui-group",
+        "name": "Production Controls",
+        "page": "71b1b6c0c5ea9e67",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "566baadb5f679ffc",
+        "type": "ui-group",
+        "name": "Production Line Overview",
+        "page": "71b1b6c0c5ea9e67",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "fadff55e304c3c67",
+        "type": "http request",
+        "z": "fd4e485a5f664ca2",
+        "name": "Get Apple Juice Simulation",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:5000/api/status",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 560,
+        "y": 140,
+        "wires": [
+            [
+                "2196a7cb2816b6bb",
+                "a0b03a66a029af04"
+            ]
+        ]
+    },
+    {
+        "id": "2196a7cb2816b6bb",
+        "type": "debug",
+        "z": "fd4e485a5f664ca2",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "ce148467f34a3536",
+        "type": "inject",
+        "z": "fd4e485a5f664ca2",
+        "name": "Request Live Sensor Data",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "iso",
+        "payloadType": "date",
+        "x": 220,
+        "y": 140,
+        "wires": [
+            [
+                "fadff55e304c3c67"
+            ]
+        ]
+    },
+    {
+        "id": "7afc8dcf71730669",
+        "type": "ui-button",
+        "z": "fd4e485a5f664ca2",
+        "group": "13144e971df7f6ad",
+        "name": "Start Production",
+        "label": "Start",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 280,
+        "y": 300,
+        "wires": [
+            [
+                "29d23a9e887eb952"
+            ]
+        ]
+    },
+    {
+        "id": "29d23a9e887eb952",
+        "type": "http request",
+        "z": "fd4e485a5f664ca2",
+        "name": "Start Apple Juice Production",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:5000/api/start",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 540,
+        "y": 300,
+        "wires": [
+            [
+                "7be84dd7655fd509"
+            ]
+        ]
+    },
+    {
+        "id": "7be84dd7655fd509",
+        "type": "debug",
+        "z": "fd4e485a5f664ca2",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "73eee23dbae4e150",
+        "type": "ui-button",
+        "z": "fd4e485a5f664ca2",
+        "group": "13144e971df7f6ad",
+        "name": "End Production",
+        "label": "Stop",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "stop",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 280,
+        "y": 380,
+        "wires": [
+            [
+                "6c34abf23f0f61a0"
+            ]
+        ]
+    },
+    {
+        "id": "6c34abf23f0f61a0",
+        "type": "http request",
+        "z": "fd4e485a5f664ca2",
+        "name": "Stop Apple Juice Simulation",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:5000/api/stop",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 560,
+        "y": 380,
+        "wires": [
+            [
+                "71fb11d111a95de5"
+            ]
+        ]
+    },
+    {
+        "id": "71fb11d111a95de5",
+        "type": "debug",
+        "z": "fd4e485a5f664ca2",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "a0b03a66a029af04",
+        "type": "ui-template",
+        "z": "fd4e485a5f664ca2",
+        "group": "566baadb5f679ffc",
+        "page": "",
+        "ui": "",
+        "name": "Apple Juice Pipeline",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <div class=\"plant-hmi\">\n        <h2>Apple Juice Production Line</h2>\n        <p class=\"subtitle\">CECS 499 | The Culinary Collective</p>\n\n        <!-- STATUS -->\n        <div class=\"status-banner\">\n            <div>\n                <strong>System Status:</strong>\n                <span :class=\"running ? 'running-text' : 'stopped-text'\">\n                    {{ running ? 'RUNNING' : 'STOPPED' }}\n                </span>\n            </div>\n            <div>\n                <strong>Current Process:</strong>\n                {{ status.state || 'Unknown' }}\n            </div>\n        </div>\n\n        <!-- PROCESS VIEW -->\n        <div class=\"process-view\">\n\n            <!-- STORAGE TANK -->\n            <div class=\"unit tank-unit\">\n                <div class=\"unit-title\">T-101</div>\n                <div class=\"unit-label\">Storage Tank</div>\n\n                <div class=\"tank-shell\">\n                    <div\n                        class=\"tank-fill\"\n                        :style=\"{ height: tankPercent + '%' }\">\n                    </div>\n                </div>\n\n                <div class=\"unit-value\">{{ tankPercent.toFixed(1) }}%</div>\n            </div>\n\n            <!-- PIPE -->\n            <div class=\"pipe-line\"></div>\n\n            <!-- PUMP -->\n            <div class=\"unit pump-unit\">\n                <div class=\"unit-title\">P-101</div>\n                <div class=\"unit-label\">Pump</div>\n\n                <div\n                    class=\"pump-symbol\"\n                    :class=\"status.pump_running ? 'pump-on' : 'pump-off'\">\n                    <div class=\"pump-impeller\"></div>\n                </div>\n\n                <div class=\"unit-value\">{{ status.pump_speed_pct ?? 0 }}%</div>\n                <div class=\"unit-sub\">\n                    {{ status.pump_running ? 'Running' : 'Stopped' }}\n                </div>\n            </div>\n\n            <!-- PIPE -->\n            <div class=\"pipe-line\"></div>\n\n            <!-- ISOLATION VALVE -->\n            <div class=\"unit valve-unit\">\n                <div class=\"unit-title\">V1</div>\n                <div class=\"unit-label\">Isolation Valve</div>\n\n                <div class=\"valve-symbol\">\n                    <div\n                        class=\"valve-body\"\n                        :class=\"status.isolation_valve_open ? 'valve-open' : 'valve-closed'\">\n                    </div>\n                </div>\n\n                <div class=\"unit-value\">\n                    {{ status.isolation_valve_open ? 'OPEN' : 'CLOSED' }}\n                </div>\n            </div>\n\n            <!-- PIPE -->\n            <div class=\"pipe-line instrument-line\"></div>\n\n            <!-- FLOW SENSOR -->\n            <div class=\"unit instrument-unit\">\n                <div class=\"instrument-bubble\">FT</div>\n                <div class=\"unit-title\">FT-101</div>\n                <div class=\"unit-label\">Flow Sensor</div>\n                <div class=\"unit-value\">{{ formatNumber(status.flow_lpm) }}</div>\n                <div class=\"unit-sub\">L/min</div>\n            </div>\n\n            <!-- PIPE -->\n            <div class=\"pipe-line instrument-line\"></div>\n\n            <!-- PRESSURE SENSOR -->\n            <div class=\"unit instrument-unit\">\n                <div\n                    class=\"instrument-bubble\"\n                    :class=\"lowPressure ? 'instrument-alarm' : ''\">\n                    PT\n                </div>\n                <div class=\"unit-title\">PT-101</div>\n                <div class=\"unit-label\">Pressure Sensor</div>\n                <div\n                    class=\"unit-value\"\n                    :class=\"lowPressure ? 'alarm-text' : ''\">\n                    {{ formatNumber(status.pressure_bar) }}\n                </div>\n                <div class=\"unit-sub\">bar</div>\n            </div>\n\n            <!-- PIPE -->\n            <div class=\"pipe-line\"></div>\n\n            <!-- FILLING VALVE -->\n            <div class=\"unit valve-unit\">\n                <div class=\"unit-title\">V2</div>\n                <div class=\"unit-label\">Filling Valve</div>\n\n                <div class=\"valve-symbol\">\n                    <div\n                        class=\"valve-body\"\n                        :class=\"status.filling_valve_open ? 'valve-open' : 'valve-closed'\">\n                    </div>\n                </div>\n\n                <div class=\"unit-value\">\n                    {{ status.filling_valve_open ? 'OPEN' : 'CLOSED' }}\n                </div>\n            </div>\n\n            <!-- NOZZLE + BOTTLE -->\n            <div class=\"unit bottle-unit\">\n                <div class=\"unit-title\">Filling Station</div>\n                <div class=\"unit-label\">500 mL Target</div>\n\n                <div class=\"nozzle\"></div>\n\n                <div class=\"bottle-shell\">\n                    <div\n                        class=\"bottle-fill\"\n                        :style=\"{ height: bottlePercent + '%' }\">\n                    </div>\n                </div>\n\n                <div class=\"unit-value\">\n                    {{ formatNumber(status.bottle_fill_ml, 0) }} mL\n                </div>\n                <div class=\"unit-sub\">\n                    {{ status.bottle_present ? 'Bottle Present' : 'No Bottle' }}\n                </div>\n            </div>\n        </div>\n\n        <!-- LIVE METRICS -->\n        <div class=\"metrics-grid\">\n            <div class=\"metric-card\">\n                <div class=\"metric-title\">Tank Level</div>\n                <div class=\"metric-value\">{{ tankPercent.toFixed(1) }}%</div>\n            </div>\n\n            <div class=\"metric-card\">\n                <div class=\"metric-title\">Line Pressure</div>\n                <div class=\"metric-value\">{{ formatNumber(status.pressure_bar) }} bar</div>\n            </div>\n\n            <div class=\"metric-card\">\n                <div class=\"metric-title\">Flow Rate</div>\n                <div class=\"metric-value\">{{ formatNumber(status.flow_lpm) }} L/min</div>\n            </div>\n\n            <div class=\"metric-card\">\n                <div class=\"metric-title\">Bottles Completed</div>\n                <div class=\"metric-value\">{{ status.bottles_completed ?? 0 }}</div>\n            </div>\n\n            <div class=\"metric-card\">\n                <div class=\"metric-title\">Bottles Rejected</div>\n                <div class=\"metric-value\">{{ status.bottles_rejected ?? 0 }}</div>\n            </div>\n\n            <div class=\"metric-card\">\n                <div class=\"metric-title\">Simulation Time</div>\n                <div class=\"metric-value\">{{ formatNumber(status.simulation_time_s, 0) }} s</div>\n            </div>\n        </div>\n\n        <!-- ALARMS -->\n        <div class=\"alarm-box\">\n            <h3>System Alerts</h3>\n            <div v-if=\"alarms.length > 0\" class=\"alarm-active\">\n                <div v-for=\"alarm in alarms\" :key=\"alarm\">⚠ {{ alarm }}</div>\n            </div>\n            <div v-else class=\"alarm-normal\">No active alarms</div>\n        </div>\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            status: {},\n            lowPressureThreshold: 2.2\n        }\n    },\n\n    watch: {\n        msg: {\n            handler(newMessage) {\n                if (\n                    newMessage &&\n                    newMessage.payload &&\n                    typeof newMessage.payload === 'object'\n                ) {\n                    this.status = newMessage.payload\n                }\n            },\n            immediate: true,\n            deep: true\n        }\n    },\n\n    computed: {\n        running() {\n            return this.status.line_enabled === true\n        },\n\n        tankPercent() {\n            const level = Number(this.status.tank_level_pct ?? 0)\n            return Math.max(0, Math.min(level, 100))\n        },\n\n        bottlePercent() {\n            const volume = Number(this.status.bottle_fill_ml ?? 0)\n            return Math.max(0, Math.min((volume / 500) * 100, 100))\n        },\n\n        lowPressure() {\n            return this.running &&\n                Number(this.status.pressure_bar ?? 0) < this.lowPressureThreshold\n        },\n\n        alarms() {\n            return Array.isArray(this.status.alarms)\n                ? this.status.alarms\n                : []\n        }\n    },\n\n    methods: {\n        formatNumber(value, decimals = 2) {\n            const number = Number(value)\n            if (!Number.isFinite(number)) return '--'\n            return number.toFixed(decimals)\n        }\n    }\n}\n</script>\n\n<style>\n.plant-hmi {\n    font-family: Arial, sans-serif;\n    padding: 12px;\n    background: #eef3f8;\n    border-radius: 12px;\n    color: #1f2937;\n}\n\n.plant-hmi h2 {\n    margin: 0 0 4px 0;\n    color: #0f2942;\n}\n\n.subtitle {\n    margin: 0 0 12px 0;\n    color: #64748b;\n    font-size: 14px;\n}\n\n.status-banner {\n    display: flex;\n    justify-content: space-between;\n    flex-wrap: wrap;\n    gap: 10px;\n    background: white;\n    border: 1px solid #cbd5e1;\n    border-radius: 10px;\n    padding: 10px 14px;\n    margin-bottom: 16px;\n}\n\n.running-text {\n    color: #15803d;\n    font-weight: bold;\n    margin-left: 6px;\n}\n\n.stopped-text {\n    color: #dc2626;\n    font-weight: bold;\n    margin-left: 6px;\n}\n\n.process-view {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 8px;\n    background: white;\n    border: 1px solid #cbd5e1;\n    border-radius: 12px;\n    padding: 16px 10px;\n    margin-bottom: 16px;\n    overflow-x: auto;\n}\n\n.unit {\n    text-align: center;\n    min-width: 110px;\n    flex: 0 0 auto;\n}\n\n.unit-title {\n    font-weight: bold;\n    color: #0f2942;\n    font-size: 15px;\n}\n\n.unit-label {\n    color: #64748b;\n    font-size: 12px;\n    margin-bottom: 8px;\n}\n\n.unit-value {\n    font-size: 16px;\n    font-weight: bold;\n    color: #1d4ed8;\n    margin-top: 8px;\n}\n\n.unit-sub {\n    font-size: 12px;\n    color: #64748b;\n    margin-top: 4px;\n}\n\n.pipe-line {\n    height: 6px;\n    min-width: 48px;\n    background: #7c8fa3;\n    border-radius: 6px;\n    flex: 0 0 48px;\n    position: relative;\n}\n\n.pipe-line::after {\n    content: '▶';\n    position: absolute;\n    right: -10px;\n    top: -8px;\n    color: #d97706;\n    font-size: 16px;\n}\n\n.instrument-line {\n    min-width: 28px;\n    flex: 0 0 28px;\n}\n\n.tank-shell {\n    position: relative;\n    width: 58px;\n    height: 120px;\n    margin: 0 auto;\n    border: 3px solid #64748b;\n    border-radius: 20px 20px 10px 10px;\n    background: #f8fafc;\n    overflow: hidden;\n}\n\n.tank-fill {\n    position: absolute;\n    bottom: 0;\n    width: 100%;\n    background: linear-gradient(to top, #d68c1f, #ebb24a);\n    transition: height 0.4s ease;\n}\n\n.pump-symbol {\n    width: 68px;\n    height: 68px;\n    margin: 0 auto;\n    border-radius: 50%;\n    border: 4px solid #64748b;\n    position: relative;\n    background: #f8fafc;\n}\n\n.pump-impeller {\n    position: absolute;\n    width: 26px;\n    height: 26px;\n    background: #64748b;\n    border-radius: 50%;\n    top: 50%;\n    left: 50%;\n    transform: translate(-50%, -50%);\n}\n\n.pump-on {\n    box-shadow: 0 0 12px rgba(34,197,94,0.45);\n    border-color: #22c55e;\n}\n\n.pump-off {\n    border-color: #ef4444;\n}\n\n.valve-symbol {\n    width: 56px;\n    height: 56px;\n    margin: 0 auto;\n    position: relative;\n}\n\n.valve-body {\n    width: 56px;\n    height: 56px;\n    background: #f8fafc;\n    clip-path: polygon(0 50%, 35% 15%, 50% 35%, 65% 15%, 100% 50%, 65% 85%, 50% 65%, 35% 85%);\n    border: 3px solid #64748b;\n}\n\n.valve-open {\n    background: #dcfce7;\n    border: 3px solid #22c55e;\n}\n\n.valve-closed {\n    background: #fee2e2;\n    border: 3px solid #ef4444;\n}\n\n.instrument-bubble {\n    width: 54px;\n    height: 54px;\n    line-height: 54px;\n    border-radius: 50%;\n    background: #e0ecff;\n    border: 3px solid #3b82f6;\n    font-weight: bold;\n    color: #1d4ed8;\n    margin: 0 auto 8px;\n}\n\n.instrument-alarm {\n    background: #fee2e2;\n    border-color: #dc2626;\n    color: #dc2626;\n}\n\n.nozzle {\n    width: 12px;\n    height: 32px;\n    margin: 0 auto 4px;\n    background: #64748b;\n    border-radius: 4px;\n    position: relative;\n}\n\n.nozzle::after {\n    content: '';\n    position: absolute;\n    bottom: -10px;\n    left: 50%;\n    transform: translateX(-50%);\n    width: 4px;\n    height: 10px;\n    background: #d68c1f;\n}\n\n.bottle-shell {\n    position: relative;\n    width: 42px;\n    height: 90px;\n    margin: 0 auto;\n    border: 3px solid #64748b;\n    border-radius: 10px 10px 8px 8px;\n    background: #f8fafc;\n    overflow: hidden;\n}\n\n.bottle-fill {\n    position: absolute;\n    bottom: 0;\n    width: 100%;\n    background: linear-gradient(to top, #d68c1f, #ebb24a);\n    transition: height 0.3s ease;\n}\n\n.metrics-grid {\n    display: grid;\n    grid-template-columns: repeat(6, minmax(120px, 1fr));\n    gap: 10px;\n    margin-bottom: 16px;\n}\n\n.metric-card {\n    background: white;\n    border: 1px solid #cbd5e1;\n    border-radius: 10px;\n    padding: 12px;\n}\n\n.metric-title {\n    font-size: 13px;\n    color: #64748b;\n    margin-bottom: 6px;\n}\n\n.metric-value {\n    font-size: 16px;\n    font-weight: bold;\n    color: #1d4ed8;\n}\n\n.alarm-box {\n    background: white;\n    border: 1px solid #cbd5e1;\n    border-radius: 10px;\n    padding: 12px;\n}\n\n.alarm-box h3 {\n    margin-top: 0;\n}\n\n.alarm-active {\n    color: #991b1b;\n    background: #fee2e2;\n    padding: 10px;\n    border-radius: 8px;\n}\n\n.alarm-normal {\n    color: #15803d;\n    font-weight: bold;\n}\n\n.alarm-text {\n    color: #dc2626 !important;\n}\n\n@media (max-width: 1200px) {\n    .metrics-grid {\n        grid-template-columns: repeat(3, minmax(120px, 1fr));\n    }\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 860,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3e7da3af5886ff4e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.34.0"
+        }
+    }
+]
