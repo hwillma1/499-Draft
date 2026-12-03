@@ -1,0 +1,10 @@
+﻿{
+  "name": "culinary-collective-demo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Apple Juice Production Line Digital Twin",
+  "dependencies": {
+    "node-red": "5.0.9",
+    "@flowfuse/node-red-dashboard": "1.34.0"
+  }
+}

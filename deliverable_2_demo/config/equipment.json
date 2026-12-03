@@ -1,0 +1,63 @@
+
+{
+  "simulation": {
+    "product": "Apple Juice",
+    "time_step_seconds": 1.0,
+    "simulation_speed": 1.0,
+    "initial_state": "STOPPED"
+  },
+  "receiving": {
+    "equipment_id": "RC-01",
+    "capacity_kg_per_hour": 1000,
+    "initial_apples_kg": 500
+  },
+  "washer": {
+    "equipment_id": "WS-01",
+    "capacity_kg_per_hour": 800,
+    "water_usage_l_per_kg": 2.0
+  },
+  "crusher": {
+    "equipment_id": "CR-01",
+    "capacity_kg_per_hour": 750,
+    "mash_recovery_fraction": 0.98
+  },
+  "press": {
+    "equipment_id": "PR-01",
+    "capacity_kg_per_hour": 600,
+    "juice_yield_fraction": 0.65,
+    "juice_density_kg_per_l": 1.05
+  },
+  "raw_juice_tank": {
+    "equipment_id": "TK-01",
+    "capacity_l": 1000,
+    "initial_volume_l": 0
+  },
+  "filter": {
+    "equipment_id": "FL-01",
+    "capacity_l_per_min": 30,
+    "product_recovery_fraction": 0.99
+  },
+  "pasteurizer": {
+    "equipment_id": "HX-01",
+    "capacity_l_per_min": 25,
+    "target_temperature_c": 90,
+    "minimum_hold_seconds": 10,
+    "nominal_process_temperature_c": 92
+  },
+  "processed_juice_tank": {
+    "equipment_id": "TK-02",
+    "capacity_l": 1000,
+    "initial_volume_l": 0,
+    "low_level_alarm_pct": 10,
+    "high_level_alarm_pct": 90,
+    "minimum_filling_level_pct": 5
+  },
+  "filler": {
+    "equipment_id": "FM-01",
+    "bottle_size_ml": 500,
+    "bottles_per_min": 30,
+    "fill_tolerance_ml": 5,
+    "fill_bias_ml": 0,
+    "bottle_supply_enabled": true
+  }
+}

@@ -1,0 +1,372 @@
+[
+    {
+        "id": "fd4e485a5f664ca2",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ba98b62d64e90adc",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "a1e6efb352a0cf31",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "71b1b6c0c5ea9e67",
+        "type": "ui-page",
+        "name": "Apple Juice HMI",
+        "ui": "ba98b62d64e90adc",
+        "path": "/apple-juice",
+        "icon": "factory",
+        "layout": "grid",
+        "theme": "a1e6efb352a0cf31",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "13144e971df7f6ad",
+        "type": "ui-group",
+        "name": "Production Controls",
+        "page": "71b1b6c0c5ea9e67",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "566baadb5f679ffc",
+        "type": "ui-group",
+        "name": "Production Line Overview",
+        "page": "71b1b6c0c5ea9e67",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "fadff55e304c3c67",
+        "type": "http request",
+        "z": "fd4e485a5f664ca2",
+        "name": "Get Apple Juice Simulation",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:5000/api/status",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 560,
+        "y": 140,
+        "wires": [
+            [
+                "2196a7cb2816b6bb",
+                "a0b03a66a029af04"
+            ]
+        ]
+    },
+    {
+        "id": "2196a7cb2816b6bb",
+        "type": "debug",
+        "z": "fd4e485a5f664ca2",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "ce148467f34a3536",
+        "type": "inject",
+        "z": "fd4e485a5f664ca2",
+        "name": "Request Live Sensor Data",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "iso",
+        "payloadType": "date",
+        "x": 220,
+        "y": 140,
+        "wires": [
+            [
+                "fadff55e304c3c67"
+            ]
+        ]
+    },
+    {
+        "id": "7afc8dcf71730669",
+        "type": "ui-button",
+        "z": "fd4e485a5f664ca2",
+        "group": "13144e971df7f6ad",
+        "name": "Start Production",
+        "label": "Start",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 280,
+        "y": 300,
+        "wires": [
+            [
+                "29d23a9e887eb952"
+            ]
+        ]
+    },
+    {
+        "id": "29d23a9e887eb952",
+        "type": "http request",
+        "z": "fd4e485a5f664ca2",
+        "name": "Start Apple Juice Production",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:5000/api/start",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 540,
+        "y": 300,
+        "wires": [
+            [
+                "7be84dd7655fd509"
+            ]
+        ]
+    },
+    {
+        "id": "7be84dd7655fd509",
+        "type": "debug",
+        "z": "fd4e485a5f664ca2",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "73eee23dbae4e150",
+        "type": "ui-button",
+        "z": "fd4e485a5f664ca2",
+        "group": "13144e971df7f6ad",
+        "name": "End Production",
+        "label": "Stop",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "stop",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 280,
+        "y": 380,
+        "wires": [
+            [
+                "6c34abf23f0f61a0"
+            ]
+        ]
+    },
+    {
+        "id": "6c34abf23f0f61a0",
+        "type": "http request",
+        "z": "fd4e485a5f664ca2",
+        "name": "Stop Apple Juice Simulation",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:5000/api/stop",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 560,
+        "y": 380,
+        "wires": [
+            [
+                "71fb11d111a95de5"
+            ]
+        ]
+    },
+    {
+        "id": "71fb11d111a95de5",
+        "type": "debug",
+        "z": "fd4e485a5f664ca2",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "a0b03a66a029af04",
+        "type": "ui-template",
+        "z": "fd4e485a5f664ca2",
+        "group": "566baadb5f679ffc",
+        "page": "",
+        "ui": "",
+        "name": "Apple Juice Pipeline",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "\n<template>\n  <div class=\"aj-hmi\">\n\n    <!-- HEADER -->\n    <header class=\"aj-header\">\n      <div>\n        <div class=\"aj-eyebrow\">\n          THE CULINARY COLLECTIVE | DIGITAL TWIN\n        </div>\n        <h1>Apple Juice Production Line</h1>\n        <p>Live Process Overview — Receiving to Bottling</p>\n      </div>\n\n      <div class=\"aj-header-right\">\n        <span :class=\"['aj-running', running ? 'on' : 'off']\">\n          <span class=\"aj-led\"></span>\n          {{ lineState }}\n        </span>\n        <span>SIM {{ format(status.simulation_time_s, 0) }} s</span>\n        <span :class=\"hasData ? 'connected' : 'disconnected'\">\n          {{ hasData ? 'DATA CONNECTED' : 'AWAITING API' }}\n        </span>\n      </div>\n    </header>\n\n    <!-- PROCESS DESCRIPTION -->\n    <div class=\"aj-section-title\">\n      <div>\n        <strong>LIVE PRODUCTION PROCESS</strong>\n        <p>Follow the material from apples to finished bottles.\n           Select equipment to inspect its live data.</p>\n      </div>\n      <div class=\"aj-legend\">\n        <span><i class=\"apple-key\"></i> Apples</span>\n        <span><i class=\"juice-key\"></i> Juice</span>\n        <span><i class=\"water-key\"></i> Wash water</span>\n      </div>\n    </div>\n\n    <!-- ONE CONTINUOUS PROCESS -->\n    <div class=\"aj-scroll\">\n      <svg class=\"aj-plant\"\n           viewBox=\"0 0 1800 560\"\n           xmlns=\"http://www.w3.org/2000/svg\">\n\n        <defs>\n          <linearGradient id=\"metal\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n            <stop offset=\"0%\" stop-color=\"#a2bacb\"/>\n            <stop offset=\"30%\" stop-color=\"#405c73\"/>\n            <stop offset=\"65%\" stop-color=\"#7895a9\"/>\n            <stop offset=\"100%\" stop-color=\"#20394e\"/>\n          </linearGradient>\n\n          <linearGradient id=\"juice\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n            <stop offset=\"0%\" stop-color=\"#ffe38b\"/>\n            <stop offset=\"50%\" stop-color=\"#ffb638\"/>\n            <stop offset=\"100%\" stop-color=\"#bb7628\"/>\n          </linearGradient>\n\n          <linearGradient id=\"glass\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\">\n            <stop offset=\"0%\" stop-color=\"#779bb1\" stop-opacity=\".3\"/>\n            <stop offset=\"50%\" stop-color=\"#c1e4f1\" stop-opacity=\".05\"/>\n            <stop offset=\"100%\" stop-color=\"#96bfd0\" stop-opacity=\".35\"/>\n          </linearGradient>\n\n          <clipPath id=\"rawTankClip\">\n            <rect x=\"875\" y=\"227\" width=\"95\" height=\"193\" rx=\"22\"/>\n          </clipPath>\n\n          <clipPath id=\"processedTankClip\">\n            <rect x=\"1460\" y=\"227\" width=\"95\" height=\"193\" rx=\"22\"/>\n          </clipPath>\n        </defs>\n\n        <!-- FACTORY BACKGROUND -->\n        <rect width=\"1800\" height=\"560\" fill=\"#0b1929\"/>\n        <rect y=\"445\" width=\"1800\" height=\"115\" fill=\"#12263b\"/>\n        <path d=\"M0 445H1800\"\n              stroke=\"#35536b\" stroke-width=\"3\"/>\n\n        <!-- EQUIPMENT LABELS -->\n        <g v-for=\"machine in machines\"\n           :key=\"machine.key\"\n           :transform=\"'translate(' + machine.x + ',90)'\"\n           class=\"aj-clickable\"\n           @click=\"select(machine.key)\">\n\n          <rect :x=\"-machine.width/2\"\n                y=\"-28\"\n                :width=\"machine.width\"\n                height=\"48\"\n                rx=\"9\"\n                :fill=\"selected === machine.key\n                    ? '#204c66' : '#142b40'\"\n                :stroke=\"selected === machine.key\n                    ? '#6fddfb' : '#45657e'\"/>\n\n          <circle :cx=\"-machine.width/2+13\"\n                  cy=\"-5\"\n                  r=\"5\"\n                  :fill=\"indicator(machine.key)\"/>\n\n          <text x=\"5\" y=\"-8\"\n                fill=\"#f2f8ff\"\n                font-size=\"14\"\n                font-weight=\"700\"\n                text-anchor=\"middle\">\n            {{ machine.name }}\n          </text>\n\n          <text x=\"5\" y=\"10\"\n                fill=\"#9bb9d1\"\n                font-size=\"12\"\n                text-anchor=\"middle\">\n            {{ machine.id }}\n          </text>\n\n          <path d=\"M0 20V65\"\n                stroke=\"#62869f\"\n                stroke-width=\"2\"/>\n        </g>\n\n        <!-- 1. APPLE FEEDER -->\n        <g class=\"aj-clickable\" @click=\"select('receiving')\">\n\n          <path d=\"M10 260H175L148 319H43Z\"\n                fill=\"url(#metal)\"\n                stroke=\"#b6cede\"\n                stroke-width=\"3\"/>\n\n          <path d=\"M46 319V405M151 319V405\"\n                stroke=\"#6b879b\"\n                stroke-width=\"11\"/>\n\n          <!-- Apples in hopper -->\n          <g>\n            <circle cx=\"42\" cy=\"249\" r=\"13\" fill=\"#d94440\"/>\n            <circle cx=\"71\" cy=\"241\" r=\"14\" fill=\"#ed4f38\"/>\n            <circle cx=\"99\" cy=\"252\" r=\"13\" fill=\"#d9a52c\"/>\n            <circle cx=\"127\" cy=\"243\" r=\"14\" fill=\"#ce383e\"/>\n            <circle cx=\"151\" cy=\"254\" r=\"12\" fill=\"#a9bc42\"/>\n          </g>\n\n          <!-- Conveyor -->\n          <path d=\"M150 366H274\"\n                stroke=\"#6c879a\"\n                stroke-width=\"25\"\n                stroke-linecap=\"round\"/>\n\n          <path d=\"M150 366H274\"\n                stroke=\"#1d3449\"\n                stroke-width=\"13\"\n                stroke-dasharray=\"16 8\"\n                :class=\"{ 'aj-belt': running }\"/>\n\n          <g :class=\"{ 'aj-moving-apples': running }\">\n            <circle cx=\"179\" cy=\"350\" r=\"11\" fill=\"#d83f3a\"/>\n            <circle cx=\"215\" cy=\"350\" r=\"11\" fill=\"#e2a539\"/>\n            <circle cx=\"251\" cy=\"350\" r=\"11\" fill=\"#be3639\"/>\n          </g>\n\n        </g>\n\n        <!-- 2. WASHER -->\n        <g class=\"aj-clickable\" @click=\"select('washer')\">\n\n          <rect x=\"278\" y=\"257\" width=\"160\" height=\"132\"\n                rx=\"12\" fill=\"url(#metal)\"\n                stroke=\"#b5d0df\" stroke-width=\"3\"/>\n\n          <rect x=\"291\" y=\"274\" width=\"134\" height=\"87\"\n                rx=\"7\" fill=\"#102d43\" stroke=\"#8bb9d1\"/>\n\n          <path d=\"M303 282H414\"\n                stroke=\"#c1d8e4\" stroke-width=\"6\"/>\n\n          <!-- Water spray -->\n          <g :class=\"{ 'aj-spray': running }\"\n             stroke=\"#53ccf5\"\n             stroke-width=\"3\"\n             stroke-linecap=\"round\">\n\n            <path d=\"M319 286L308 338\"/>\n            <path d=\"M319 286L331 338\"/>\n            <path d=\"M356 286L345 338\"/>\n            <path d=\"M356 286L367 338\"/>\n            <path d=\"M393 286L382 338\"/>\n            <path d=\"M393 286L405 338\"/>\n          </g>\n\n          <circle cx=\"318\" cy=\"345\" r=\"12\" fill=\"#da4d3c\"/>\n          <circle cx=\"358\" cy=\"345\" r=\"12\" fill=\"#d5a638\"/>\n          <circle cx=\"399\" cy=\"345\" r=\"12\" fill=\"#ca3c3e\"/>\n\n          <path d=\"M297 389V445M419 389V445\"\n                stroke=\"#6a879c\" stroke-width=\"10\"/>\n\n          <path d=\"M438 367H465\"\n                stroke=\"#9ab5c8\" stroke-width=\"11\"/>\n        </g>\n\n        <!-- 3. CRUSHER -->\n        <g class=\"aj-clickable\" @click=\"select('crusher')\">\n\n          <path d=\"M469 260H578L564 295H483Z\"\n                fill=\"url(#metal)\" stroke=\"#bdd2df\"\n                stroke-width=\"3\"/>\n\n          <rect x=\"478\" y=\"295\" width=\"95\" height=\"94\"\n                rx=\"8\" fill=\"url(#metal)\"\n                stroke=\"#acc4d2\" stroke-width=\"3\"/>\n\n          <rect x=\"489\" y=\"306\" width=\"73\" height=\"63\"\n                rx=\"5\" fill=\"#172f44\"/>\n\n          <!-- Rotating crusher rollers -->\n          <g :class=\"{ 'aj-spin': running }\"\n             style=\"transform-origin:510px 337px\">\n            <circle cx=\"510\" cy=\"337\" r=\"22\"\n                    fill=\"#7e98ad\" stroke=\"#d2e0e8\"\n                    stroke-width=\"3\"/>\n            <path d=\"M510 315V359M488 337H532\"\n                  stroke=\"#344c63\" stroke-width=\"7\"/>\n          </g>\n\n          <g :class=\"{ 'aj-spin-reverse': running }\"\n             style=\"transform-origin:548px 337px\">\n            <circle cx=\"548\" cy=\"337\" r=\"17\"\n                    fill=\"#7993a7\" stroke=\"#cadce6\"\n                    stroke-width=\"3\"/>\n            <path d=\"M548 320V354M531 337H565\"\n                  stroke=\"#344c63\" stroke-width=\"6\"/>\n          </g>\n\n          <path d=\"M490 389V445M560 389V445\"\n                stroke=\"#69869a\" stroke-width=\"10\"/>\n\n          <!-- Mash transfer -->\n          <path d=\"M573 355H604\"\n                stroke=\"#c78e44\"\n                stroke-width=\"14\"\n                stroke-dasharray=\"6 5\"\n                :class=\"{ 'aj-flow': running }\"/>\n        </g>\n\n        <!-- 4. PRESS -->\n        <g class=\"aj-clickable\" @click=\"select('press')\">\n\n          <rect x=\"604\" y=\"299\" width=\"151\" height=\"89\"\n                rx=\"9\" fill=\"url(#metal)\"\n                stroke=\"#c1d3df\" stroke-width=\"3\"/>\n\n          <rect x=\"618\" y=\"314\" width=\"122\" height=\"53\"\n                rx=\"5\" fill=\"#1a3145\"/>\n\n          <!-- Press screw -->\n          <g :class=\"{ 'aj-spin': running }\"\n             style=\"transform-origin:679px 340px\">\n            <path d=\"M624 340H734\"\n                  stroke=\"#edb94a\"\n                  stroke-width=\"7\"\n                  stroke-dasharray=\"9 10\"/>\n            <path d=\"M633 324L654 356L675 324L696 356L717 324\"\n                  fill=\"none\"\n                  stroke=\"#a5becd\"\n                  stroke-width=\"5\"/>\n          </g>\n\n          <path d=\"M624 388V445M736 388V445\"\n                stroke=\"#6a879b\" stroke-width=\"10\"/>\n\n          <!-- Pomace waste outlet -->\n          <path d=\"M676 388V411H627\"\n                stroke=\"#a78050\"\n                stroke-width=\"13\"\n                fill=\"none\"/>\n\n          <g :class=\"{ 'aj-waste': running }\">\n            <circle cx=\"640\" cy=\"411\" r=\"5\" fill=\"#b47938\"/>\n            <circle cx=\"628\" cy=\"419\" r=\"5\" fill=\"#dc9c48\"/>\n            <circle cx=\"652\" cy=\"421\" r=\"5\" fill=\"#9d612c\"/>\n          </g>\n\n          <path d=\"M604 428H665L658 448H613Z\"\n                fill=\"#665647\" stroke=\"#b88c5c\"\n                stroke-width=\"2\"/>\n\n          <text x=\"636\" y=\"474\"\n                text-anchor=\"middle\"\n                fill=\"#e8b77d\"\n                font-size=\"13\">\n            POMACE / SOLIDS\n          </text>\n        </g>\n\n        <!-- PRESS TO RAW TANK -->\n        <path d=\"M755 340H817V253H875\"\n              fill=\"none\"\n              stroke=\"#718fa2\"\n              stroke-width=\"21\"/>\n\n        <path d=\"M755 340H817V253H875\"\n              fill=\"none\"\n              stroke=\"#f0b955\"\n              stroke-width=\"10\"\n              stroke-dasharray=\"18 10\"\n              :class=\"{ 'aj-flow': running }\"/>\n\n        <!-- 5. RAW JUICE TANK -->\n        <g class=\"aj-clickable\"\n           @click=\"select('raw_juice_tank')\">\n\n          <rect x=\"856\" y=\"211\" width=\"132\" height=\"230\"\n                rx=\"35\" fill=\"url(#metal)\"\n                stroke=\"#bcd1df\" stroke-width=\"4\"/>\n\n          <rect x=\"875\" y=\"227\" width=\"95\" height=\"193\"\n                rx=\"22\" fill=\"#132b3b\"\n                stroke=\"#d0e0e9\" stroke-width=\"2\"/>\n\n          <!-- Actual liquid level -->\n          <rect x=\"875\"\n                :y=\"420 - 193 * tankPct('raw_juice_tank') / 100\"\n                width=\"95\"\n                :height=\"193 * tankPct('raw_juice_tank') / 100\"\n                fill=\"url(#juice)\"\n                clip-path=\"url(#rawTankClip)\"\n                class=\"aj-tank-liquid\"/>\n\n          <rect x=\"875\" y=\"227\" width=\"95\" height=\"193\"\n                rx=\"22\" fill=\"url(#glass)\"/>\n\n          <text x=\"923\" y=\"317\"\n                text-anchor=\"middle\"\n                fill=\"#fff7e7\"\n                font-size=\"25\"\n                font-weight=\"800\">\n            {{ tankLabel('raw_juice_tank') }}\n          </text>\n\n          <text x=\"923\" y=\"340\"\n                text-anchor=\"middle\"\n                fill=\"#f7dfad\"\n                font-size=\"13\">\n            RAW JUICE\n          </text>\n\n          <path d=\"M884 441V458M962 441V458\"\n                stroke=\"#8ca6b8\" stroke-width=\"12\"/>\n        </g>\n\n        <!-- RAW TANK TO FILTRATION -->\n        <path d=\"M988 359H1024\"\n              stroke=\"#809aad\" stroke-width=\"21\"/>\n\n        <path d=\"M988 359H1024\"\n              stroke=\"#eeb451\" stroke-width=\"10\"\n              stroke-dasharray=\"16 10\"\n              :class=\"{ 'aj-flow': running }\"/>\n\n        <!-- 6. FILTRATION -->\n        <g class=\"aj-clickable\" @click=\"select('filter')\">\n\n          <path d=\"M1025 287H1145\"\n                stroke=\"#9eb8c8\" stroke-width=\"12\"/>\n\n          <g v-for=\"x in [1040, 1079, 1118]\" :key=\"x\">\n            <rect :x=\"x\" y=\"298\" width=\"29\" height=\"121\"\n                  rx=\"11\" fill=\"url(#metal)\"\n                  stroke=\"#c6d9e3\" stroke-width=\"3\"/>\n\n            <rect :x=\"x+8\" y=\"316\" width=\"13\" height=\"82\"\n                  rx=\"5\" fill=\"url(#juice)\" opacity=\".8\"/>\n          </g>\n\n          <path d=\"M1048 419V445M1140 419V445\"\n                stroke=\"#6e8b9d\" stroke-width=\"10\"/>\n        </g>\n\n        <!-- FILTER TO PASTEURIZER -->\n        <path d=\"M1147 356H1181\"\n              stroke=\"#809aac\" stroke-width=\"21\"/>\n\n        <path d=\"M1147 356H1181\"\n              stroke=\"#ffd16c\" stroke-width=\"10\"\n              stroke-dasharray=\"16 10\"\n              :class=\"{ 'aj-flow': running }\"/>\n\n        <!-- 7. PASTEURIZER -->\n        <g class=\"aj-clickable\"\n           @click=\"select('pasteurizer')\">\n\n          <rect x=\"1181\" y=\"290\" width=\"142\" height=\"135\"\n                rx=\"9\" fill=\"url(#metal)\"\n                stroke=\"#b6cad7\" stroke-width=\"3\"/>\n\n          <rect x=\"1195\" y=\"305\" width=\"115\" height=\"106\"\n                rx=\"6\" fill=\"#292126\"/>\n\n          <!-- Heating coil -->\n          <path d=\"M1208 320H1298V340H1208V360H1298V380H1208V399H1298\"\n                stroke=\"#ff8737\"\n                stroke-width=\"11\"\n                stroke-linejoin=\"round\"\n                fill=\"none\"\n                :class=\"{ 'aj-heating': running }\"/>\n\n          <circle cx=\"1304\" cy=\"281\" r=\"19\"\n                  fill=\"#193246\" stroke=\"#bbd2dc\"\n                  stroke-width=\"3\"/>\n\n          <path d=\"M1304 268V284\"\n                stroke=\"#ffa653\" stroke-width=\"4\"/>\n\n          <circle cx=\"1304\" cy=\"285\" r=\"5\" fill=\"#ffa653\"/>\n\n          <text x=\"1252\" y=\"450\"\n                text-anchor=\"middle\"\n                fill=\"#ffc184\"\n                font-size=\"13\">\n            HEAT TREATMENT\n          </text>\n        </g>\n\n        <!-- PASTEURIZER TO PROCESSED TANK -->\n        <path d=\"M1324 340H1402V253H1460\"\n              stroke=\"#809aac\"\n              stroke-width=\"21\"\n              fill=\"none\"/>\n\n        <path d=\"M1324 340H1402V253H1460\"\n              stroke=\"#ffda7d\"\n              stroke-width=\"10\"\n              stroke-dasharray=\"17 10\"\n              fill=\"none\"\n              :class=\"{ 'aj-flow': running }\"/>\n\n        <!-- 8. PROCESSED TANK -->\n        <g class=\"aj-clickable\"\n           @click=\"select('processed_juice_tank')\">\n\n          <rect x=\"1441\" y=\"211\" width=\"132\" height=\"230\"\n                rx=\"35\" fill=\"url(#metal)\"\n                stroke=\"#bcd1df\" stroke-width=\"4\"/>\n\n          <rect x=\"1460\" y=\"227\" width=\"95\" height=\"193\"\n                rx=\"22\" fill=\"#132b3b\"\n                stroke=\"#d0e0e9\" stroke-width=\"2\"/>\n\n          <rect x=\"1460\"\n                :y=\"420 - 193 * tankPct('processed_juice_tank') / 100\"\n                width=\"95\"\n                :height=\"193 * tankPct('processed_juice_tank') / 100\"\n                fill=\"url(#juice)\"\n                clip-path=\"url(#processedTankClip)\"\n                class=\"aj-tank-liquid\"/>\n\n          <rect x=\"1460\" y=\"227\" width=\"95\" height=\"193\"\n                rx=\"22\" fill=\"url(#glass)\"/>\n\n          <text x=\"1508\" y=\"317\"\n                text-anchor=\"middle\"\n                fill=\"#fff7e7\"\n                font-size=\"25\"\n                font-weight=\"800\">\n            {{ tankLabel('processed_juice_tank') }}\n          </text>\n\n          <text x=\"1508\" y=\"340\"\n                text-anchor=\"middle\"\n                fill=\"#f7dfad\"\n                font-size=\"13\">\n            PROCESSED\n          </text>\n\n          <path d=\"M1470 441V458M1548 441V458\"\n                stroke=\"#8ca6b8\" stroke-width=\"12\"/>\n        </g>\n\n        <!-- TANK TO BOTTLE FILLER -->\n        <path d=\"M1573 357H1604\"\n              stroke=\"#809aac\" stroke-width=\"20\"/>\n\n        <path d=\"M1573 357H1604\"\n              stroke=\"#ffd26c\" stroke-width=\"9\"\n              stroke-dasharray=\"14 9\"\n              :class=\"{ 'aj-flow': running }\"/>\n\n        <!-- 9. ROTARY BOTTLE FILLER -->\n        <g class=\"aj-clickable\" @click=\"select('filler')\">\n\n          <ellipse cx=\"1680\" cy=\"291\" rx=\"75\" ry=\"23\"\n                   fill=\"url(#metal)\"\n                   stroke=\"#c0d8e5\" stroke-width=\"3\"/>\n\n          <path d=\"M1605 291V389Q1680 429 1755 389V291\"\n                fill=\"url(#metal)\"\n                stroke=\"#b1cad7\" stroke-width=\"3\"/>\n\n          <ellipse cx=\"1680\" cy=\"389\" rx=\"75\" ry=\"22\"\n                   fill=\"#1a3449\"\n                   stroke=\"#c0d8e5\" stroke-width=\"3\"/>\n\n          <rect x=\"1658\" y=\"254\" width=\"44\" height=\"29\"\n                rx=\"6\" fill=\"url(#metal)\"\n                stroke=\"#c1d5e0\"/>\n\n          <g :class=\"{ 'aj-bottles': filling }\">\n            <g v-for=\"x in [1625,1653,1681,1709,1737]\"\n               :key=\"x\">\n\n              <path :d=\"'M'+(x-5)+' 334h10v8l5 5v31h-20v-31l5-5z'\"\n                    fill=\"#80b4ce\"\n                    fill-opacity=\".28\"\n                    stroke=\"#d8edf6\"\n                    stroke-width=\"2\"/>\n\n              <rect :x=\"x-9\" y=\"357\" width=\"18\" height=\"20\"\n                    fill=\"#f2ba46\" opacity=\".9\"/>\n\n              <path :d=\"'M'+x+' 314v20'\"\n                    stroke=\"#d0e4ed\" stroke-width=\"3\"/>\n            </g>\n          </g>\n\n          <!-- Finished product conveyor -->\n          <path d=\"M1745 401H1800\"\n                stroke=\"#68879c\"\n                stroke-width=\"24\"/>\n\n          <path d=\"M1745 401H1800\"\n                stroke=\"#173247\"\n                stroke-width=\"12\"\n                stroke-dasharray=\"12 7\"\n                :class=\"{ 'aj-belt': filling }\"/>\n\n          <text x=\"1690\" y=\"463\"\n                fill=\"#d1e5f2\"\n                font-size=\"13\"\n                text-anchor=\"middle\">\n            ROTARY FILLER\n          </text>\n        </g>\n\n        <!-- MATERIAL IDENTIFIERS -->\n        <g fill=\"#a7c2d4\" font-size=\"12\"\n           text-anchor=\"middle\">\n\n          <text x=\"180\" y=\"405\">APPLES</text>\n          <text x=\"579\" y=\"295\">MASH</text>\n          <text x=\"817\" y=\"224\">RAW JUICE</text>\n          <text x=\"1402\" y=\"224\">TREATED JUICE</text>\n          <text x=\"1717\" y=\"490\">FINISHED BOTTLES</text>\n        </g>\n      </svg>\n    </div>\n\n    <!-- BOTTOM CONTROL ROOM PANELS -->\n    <section class=\"aj-bottom\">\n\n      <!-- PRODUCTION KPIs -->\n      <div class=\"aj-panel\">\n        <div class=\"aj-panel-title\">\n          PRODUCTION PERFORMANCE\n        </div>\n\n        <div class=\"aj-kpi-grid\">\n          <div>\n            <label>Completed Bottles</label>\n            <strong>{{ format(bottlesCompleted, 0) }}</strong>\n          </div>\n\n          <div>\n            <label>Accepted Bottles</label>\n            <strong class=\"good\">\n              {{ format(bottlesAccepted, 0) }}\n            </strong>\n          </div>\n\n          <div>\n            <label>Rejected Bottles</label>\n            <strong class=\"bad\">\n              {{ format(bottlesRejected, 0) }}\n            </strong>\n          </div>\n\n          <div>\n            <label>Rejection Rate</label>\n            <strong>{{ rejectionRate }}</strong>\n          </div>\n        </div>\n      </div>\n\n      <!-- CURRENT ACTIVITY -->\n      <div class=\"aj-panel\">\n        <div class=\"aj-panel-title\">\n          CURRENT PLANT ACTIVITY\n        </div>\n\n        <div class=\"aj-activity\">\n          <span :class=\"['aj-activity-led', running ? 'on' : '']\"></span>\n          {{ activity }}\n        </div>\n\n        <div class=\"aj-activity-row\">\n          Raw Juice Tank:\n          <strong>{{ tankVolume('raw_juice_tank') }}</strong>\n        </div>\n\n        <div class=\"aj-activity-row\">\n          Processed Juice Tank:\n          <strong>{{ tankVolume('processed_juice_tank') }}</strong>\n        </div>\n\n        <div class=\"aj-note\">\n          Equipment animation illustrates operation.\n          Tank levels and production counts come from live simulation data.\n        </div>\n      </div>\n\n      <!-- EQUIPMENT DETAILS -->\n      <div class=\"aj-panel\">\n        <div class=\"aj-panel-title\">\n          SELECTED EQUIPMENT\n          <span class=\"aj-chip\">{{ selectedMachine.id }}</span>\n        </div>\n\n        <h3>{{ selectedMachine.name }}</h3>\n        <p class=\"aj-description\">\n          {{ selectedMachine.description }}\n        </p>\n\n        <div class=\"aj-detail-row\">\n          <span>Operating State</span>\n          <strong :style=\"{ color: indicator(selected) }\">\n            {{ equipmentState(selected) }}\n          </strong>\n        </div>\n\n        <div v-for=\"item in detailRows\" :key=\"item.key\"\n             class=\"aj-detail-row\">\n          <span>{{ item.key }}</span>\n          <strong>{{ item.value }}</strong>\n        </div>\n\n        <div v-if=\"!detailRows.length\" class=\"aj-note\">\n          No additional sensor measurements currently available.\n        </div>\n      </div>\n    </section>\n\n    <div v-if=\"status.simulation_error\" class=\"aj-error\">\n      SIMULATION ERROR: {{ status.simulation_error }}\n    </div>\n\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      selected: \"filler\",\n\n      machines: [\n        {\n          key: \"receiving\",\n          id: \"RC-01\",\n          name: \"Apple Feeder\",\n          x: 90,\n          width: 150,\n          description: \"Feeds whole apples into the production line.\"\n        },\n        {\n          key: \"washer\",\n          id: \"WS-01\",\n          name: \"Washing\",\n          x: 358,\n          width: 140,\n          description: \"Cleans incoming apples.\"\n        },\n        {\n          key: \"crusher\",\n          id: \"CR-01\",\n          name: \"Crushing\",\n          x: 525,\n          width: 140,\n          description: \"Converts whole apples into mash.\"\n        },\n        {\n          key: \"press\",\n          id: \"PR-01\",\n          name: \"Juice Press\",\n          x: 679,\n          width: 140,\n          description: \"Extracts juice and separates pomace.\"\n        },\n        {\n          key: \"raw_juice_tank\",\n          id: \"TK-01\",\n          name: \"Raw Juice Tank\",\n          x: 923,\n          width: 155,\n          description: \"Stores raw juice before filtration.\"\n        },\n        {\n          key: \"filter\",\n          id: \"FL-01\",\n          name: \"Filtration\",\n          x: 1095,\n          width: 135,\n          description: \"Filters juice and retains solids.\"\n        },\n        {\n          key: \"pasteurizer\",\n          id: \"HX-01\",\n          name: \"Pasteurization\",\n          x: 1252,\n          width: 160,\n          description: \"Simulates thermal processing and diversion.\"\n        },\n        {\n          key: \"processed_juice_tank\",\n          id: \"TK-02\",\n          name: \"Processed Tank\",\n          x: 1508,\n          width: 155,\n          description: \"Stores qualified juice for bottling.\"\n        },\n        {\n          key: \"filler\",\n          id: \"FM-01\",\n          name: \"Bottle Filler\",\n          x: 1690,\n          width: 155,\n          description: \"Fills bottles and records accepted and rejected fills.\"\n        }\n      ]\n    }\n  },\n\n  computed: {\n    status() {\n      const payload = this.msg?.payload;\n      return payload && typeof payload === \"object\"\n        ? payload\n        : {};\n    },\n\n    hasData() {\n      return (\n        this.status.simulation_time_s !== undefined ||\n        this.status.state !== undefined\n      );\n    },\n\n    lineState() {\n      if (!this.hasData) return \"AWAITING DATA\";\n\n      return String(\n        this.status.state ??\n        this.status.line_state ??\n        \"UNKNOWN\"\n      ).toUpperCase();\n    },\n\n    running() {\n      return this.lineState === \"RUNNING\";\n    },\n\n    filling() {\n      const state = this.equipment(\"filler\").state;\n\n      return this.running &&\n        String(state).toUpperCase() === \"FILLING\";\n    },\n\n    selectedMachine() {\n      return this.machines.find(\n        machine => machine.key === this.selected\n      ) || this.machines[0];\n    },\n\n    bottlesCompleted() {\n      return this.bottleField(\"bottles_completed\");\n    },\n\n    bottlesAccepted() {\n      return this.bottleField(\"bottles_accepted\");\n    },\n\n    bottlesRejected() {\n      return this.bottleField(\"bottles_rejected\");\n    },\n\n    rejectionRate() {\n      const completed = Number(this.bottlesCompleted);\n      const rejected = Number(this.bottlesRejected);\n\n      if (!Number.isFinite(completed) || completed <= 0) {\n        return \"—\";\n      }\n\n      return ((rejected / completed) * 100).toFixed(2) + \"%\";\n    },\n\n    detailRows() {\n      const equipment = this.equipment(this.selected);\n\n      return Object.entries(equipment)\n        .filter(([key, value]) => {\n          return (\n            [\"number\", \"string\", \"boolean\"].includes(typeof value) &&\n            ![\"state\", \"status\", \"equipment_id\"].includes(key)\n          );\n        })\n        .slice(0, 6)\n        .map(([key, value]) => ({\n          key: key.replace(/_/g, \" \"),\n          value: typeof value === \"number\"\n            ? this.format(value, 2)\n            : String(value)\n        }));\n    },\n\n    activity() {\n      if (!this.hasData) {\n        return \"Waiting for the Python simulation.\";\n      }\n\n      if (this.status.simulation_error) {\n        return \"Simulation error. Check the Python backend.\";\n      }\n\n      if (!this.running) {\n        return \"Production stopped. Current inventory is retained.\";\n      }\n\n      const filler = this.equipment(\"filler\");\n\n      if (filler.state === \"NO_BOTTLES\") {\n        return \"Bottle filler waiting for empty bottles.\";\n      }\n\n      if (filler.state === \"WAITING_FOR_JUICE\") {\n        return \"Processing apples while the filler waits for juice.\";\n      }\n\n      if (filler.state === \"FILLING\") {\n        return \"Production active. Bottles are being filled.\";\n      }\n\n      return \"Apple juice production line operating.\";\n    }\n  },\n\n  methods: {\n    select(key) {\n      this.selected = key;\n    },\n\n    equipment(key) {\n      const value =\n        this.status[key] ??\n        this.status.equipment?.[key];\n\n      return value && typeof value === \"object\"\n        ? value\n        : {};\n    },\n\n    equipmentState(key) {\n      const equipment = this.equipment(key);\n\n      const state =\n        equipment.state ??\n        equipment.status;\n\n      if (typeof state === \"string\") {\n        return state.toUpperCase();\n      }\n\n      return this.hasData\n        ? \"STATE NOT REPORTED\"\n        : \"NO DATA\";\n    },\n\n    indicator(key) {\n      const state = this.equipmentState(key);\n\n      if (/FAULT|ERROR|ALARM|REJECT/.test(state)) {\n        return \"#fa6876\";\n      }\n\n      if (/RUNNING|ACTIVE|FILLING|PROCESS/.test(state)) {\n        return \"#45d4a0\";\n      }\n\n      if (/WAIT|IDLE|STOP|NO_BOTTLES/.test(state)) {\n        return \"#e7b56b\";\n      }\n\n      return \"#6d89a0\";\n    },\n\n    format(value, digits = 1) {\n      if (\n        value === undefined ||\n        value === null ||\n        value === \"\"\n      ) {\n        return \"—\";\n      }\n\n      const number = Number(value);\n\n      if (!Number.isFinite(number)) {\n        return \"—\";\n      }\n\n      return number.toLocaleString(undefined, {\n        minimumFractionDigits: digits,\n        maximumFractionDigits: digits\n      });\n    },\n\n    bottleField(key) {\n      return this.status[key] ??\n        this.equipment(\"filler\")[key];\n    },\n\n    tankPct(key) {\n      const tank = this.equipment(key);\n\n      let level =\n        tank.level_pct ??\n        tank.tank_level_pct;\n\n      if (\n        level == null &&\n        tank.volume_l != null &&\n        tank.capacity_l != null &&\n        Number(tank.capacity_l) > 0\n      ) {\n        level =\n          100 * Number(tank.volume_l) /\n          Number(tank.capacity_l);\n      }\n\n      const value = Number(level);\n\n      if (level == null || !Number.isFinite(value)) {\n        return 0;\n      }\n\n      return Math.max(0, Math.min(100, value));\n    },\n\n    tankLabel(key) {\n      const tank = this.equipment(key);\n\n      if (\n        tank.level_pct == null &&\n        tank.tank_level_pct == null &&\n        (tank.volume_l == null || tank.capacity_l == null)\n      ) {\n        return \"—\";\n      }\n\n      return this.format(this.tankPct(key), 0) + \"%\";\n    },\n\n    tankVolume(key) {\n      const volume = this.equipment(key).volume_l;\n\n      return volume == null\n        ? \"—\"\n        : this.format(volume, 1) + \" L\";\n    }\n  }\n}\n</script>\n\n<style>\n.aj-hmi {\n  --background: #0b1929;\n  --panel: #11283c;\n  --border: #34536a;\n  --text: #edf6ff;\n  --muted: #9eb6ca;\n  --green: #45d4a0;\n  --blue: #7ac8ed;\n\n  width: 100%;\n  box-sizing: border-box;\n  background: var(--background);\n  color: var(--text);\n  font-family: Inter, Arial, sans-serif;\n  border-radius: 16px;\n  border: 1px solid #29465e;\n  overflow: hidden;\n}\n\n.aj-hmi * {\n  box-sizing: border-box;\n}\n\n/* HEADER */\n.aj-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 18px;\n  padding: 20px 25px;\n  background: linear-gradient(90deg, #0c1e30, #123047);\n  border-bottom: 1px solid var(--border);\n}\n\n.aj-header h1 {\n  font-size: 27px;\n  font-weight: 800;\n  margin: 5px 0;\n}\n\n.aj-header p {\n  color: var(--muted);\n  font-size: 12px;\n  margin: 0;\n}\n\n.aj-eyebrow {\n  color: #72d7ba;\n  font-size: 10px;\n  letter-spacing: 2px;\n  font-weight: 800;\n}\n\n.aj-header-right {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 15px;\n  font-size: 12px;\n  font-weight: 700;\n}\n\n.aj-running {\n  border-radius: 30px;\n  border: 1px solid #64788b;\n  padding: 9px 15px;\n  color: #c3d3e0;\n}\n\n.aj-running.on {\n  border-color: #2b8266;\n  background: #124436;\n  color: #7af0bc;\n}\n\n.aj-led {\n  display: inline-block;\n  height: 10px;\n  width: 10px;\n  border-radius: 50%;\n  background: #8197aa;\n  margin-right: 8px;\n}\n\n.aj-running.on .aj-led {\n  background: #42d990;\n  box-shadow: 0 0 10px #42d990;\n}\n\n.connected {\n  color: #65dba8;\n}\n\n.disconnected {\n  color: #ffbd7a;\n}\n\n/* PROCESS HEADING */\n.aj-section-title {\n  padding: 15px 25px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 15px;\n  flex-wrap: wrap;\n}\n\n.aj-section-title strong {\n  letter-spacing: 1px;\n  font-size: 12px;\n}\n\n.aj-section-title p {\n  margin: 4px 0 0;\n  color: var(--muted);\n  font-size: 12px;\n}\n\n.aj-legend {\n  display: flex;\n  gap: 14px;\n  font-size: 11px;\n  color: var(--muted);\n}\n\n.aj-legend i {\n  display: inline-block;\n  width: 9px;\n  height: 9px;\n  border-radius: 50%;\n  margin-right: 5px;\n}\n\n.apple-key { background: #e85347; }\n.juice-key { background: #fbc263; }\n.water-key { background: #5acfff; }\n\n/* PROCESS SCHEMATIC */\n.aj-scroll {\n  overflow-x: auto;\n  overflow-y: hidden;\n  scrollbar-color: #416783 #0a1d2d;\n}\n\n.aj-plant {\n  width: 100%;\n  min-width: 1450px;\n  height: auto;\n  display: block;\n}\n\n.aj-clickable {\n  cursor: pointer;\n}\n\n.aj-clickable:hover {\n  filter: brightness(1.16);\n}\n\n.aj-tank-liquid {\n  transition: y .8s ease, height .8s ease;\n}\n\n/* MACHINE ANIMATIONS */\n.aj-belt {\n  animation: aj-dash 1s linear infinite;\n}\n\n.aj-flow {\n  animation: aj-dash 1.3s linear infinite;\n}\n\n.aj-spin {\n  animation: aj-spin 3s linear infinite;\n}\n\n.aj-spin-reverse {\n  animation: aj-spin 3.2s linear infinite reverse;\n}\n\n.aj-spray {\n  animation: aj-fade .6s ease-in-out infinite alternate;\n}\n\n.aj-heating {\n  animation: aj-heat 1s ease-in-out infinite alternate;\n}\n\n.aj-moving-apples {\n  animation: aj-apples 2s ease-in-out infinite alternate;\n}\n\n.aj-bottles {\n  animation: aj-bob 1s ease-in-out infinite alternate;\n}\n\n.aj-waste {\n  animation: aj-fade .8s ease-in-out infinite alternate;\n}\n\n@keyframes aj-dash {\n  to { stroke-dashoffset: -52; }\n}\n\n@keyframes aj-spin {\n  to { transform: rotate(360deg); }\n}\n\n@keyframes aj-fade {\n  from { opacity: .4; }\n  to { opacity: 1; }\n}\n\n@keyframes aj-heat {\n  from { filter: brightness(.7); }\n  to { filter: brightness(1.55); }\n}\n\n@keyframes aj-apples {\n  to { transform: translateX(16px); }\n}\n\n@keyframes aj-bob {\n  to { transform: translateY(-4px); }\n}\n\n/* BOTTOM PANELS */\n.aj-bottom {\n  display: grid;\n  grid-template-columns: 1.2fr 1.05fr 1fr;\n  gap: 13px;\n  padding: 17px;\n  background: #0b1d2c;\n  border-top: 1px solid #2e4a60;\n}\n\n.aj-panel {\n  background: linear-gradient(135deg, #132c41, #102337);\n  border: 1px solid var(--border);\n  border-radius: 11px;\n  padding: 16px;\n  min-width: 0;\n}\n\n.aj-panel-title {\n  color: #85d4ee;\n  letter-spacing: 1.1px;\n  font-size: 11px;\n  font-weight: 800;\n  padding-bottom: 12px;\n  border-bottom: 1px solid #2c4a60;\n}\n\n.aj-kpi-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 11px;\n  margin-top: 14px;\n}\n\n.aj-kpi-grid > div {\n  border: 1px solid #2e4d65;\n  background: #162e43;\n  border-radius: 8px;\n  padding: 13px;\n}\n\n.aj-kpi-grid label {\n  display: block;\n  color: #afc0ce;\n  font-size: 11px;\n}\n\n.aj-kpi-grid strong {\n  display: block;\n  font-size: 26px;\n  margin-top: 5px;\n}\n\n.good {\n  color: #4cdeaa;\n}\n\n.bad {\n  color: #ff858d;\n}\n\n.aj-activity {\n  margin: 20px 0;\n  font-size: 16px;\n  font-weight: 700;\n}\n\n.aj-activity-led {\n  display: inline-block;\n  width: 10px;\n  height: 10px;\n  margin-right: 9px;\n  border-radius: 50%;\n  background: #8296a7;\n}\n\n.aj-activity-led.on {\n  background: #45d999;\n  box-shadow: 0 0 9px #45d999;\n}\n\n.aj-activity-row,\n.aj-detail-row {\n  display: flex;\n  justify-content: space-between;\n  gap: 10px;\n  padding: 9px 0;\n  border-bottom: 1px solid #29465c;\n  font-size: 12px;\n}\n\n.aj-activity-row {\n  color: var(--muted);\n}\n\n.aj-activity-row strong {\n  color: #f3f8ff;\n}\n\n.aj-note {\n  color: #88a4b9;\n  font-size: 11px;\n  margin-top: 15px;\n  line-height: 1.5;\n}\n\n.aj-chip {\n  background: #24485d;\n  color: #b9e7f3;\n  border: 1px solid #3d7189;\n  padding: 3px 7px;\n  border-radius: 5px;\n  margin-left: 7px;\n}\n\n.aj-panel h3 {\n  font-size: 20px;\n  margin: 15px 0 5px;\n}\n\n.aj-description {\n  color: #9db5c8;\n  font-size: 12px;\n}\n\n.aj-detail-row span {\n  color: #a3bace;\n  text-transform: capitalize;\n}\n\n.aj-detail-row strong {\n  text-align: right;\n  overflow-wrap: anywhere;\n}\n\n.aj-error {\n  background: #592c38;\n  border: 1px solid #b75063;\n  color: #ffdadf;\n  padding: 14px;\n  margin: 15px;\n  border-radius: 8px;\n  font-weight: 700;\n}\n\n/* RESPONSIVE */\n@media (max-width: 1100px) {\n  .aj-bottom {\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n  }\n\n  .aj-bottom .aj-panel:last-child {\n    grid-column: 1 / -1;\n  }\n}\n\n@media (max-width: 700px) {\n  .aj-header {\n    padding: 15px;\n  }\n\n  .aj-header h1 {\n    font-size: 21px;\n  }\n\n  .aj-bottom {\n    grid-template-columns: 1fr;\n  }\n\n  .aj-bottom .aj-panel:last-child {\n    grid-column: auto;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .aj-belt,\n  .aj-flow,\n  .aj-spin,\n  .aj-spin-reverse,\n  .aj-spray,\n  .aj-heating,\n  .aj-moving-apples,\n  .aj-bottles,\n  .aj-waste {\n    animation: none !important;\n  }\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 860,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    }
+]
