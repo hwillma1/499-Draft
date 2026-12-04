@@ -70,6 +70,20 @@ class TestFaultMonitor(unittest.TestCase):
         self.run_steps(60)
         self.assertEqual(len(self.line.active_faults), 1)
 
+    def test_scoreboard_history_and_confidence(self):
+        self.run_steps(40)
+        self.line.inject_fault("PRESS_BLOCKAGE", 1.0)
+        self.run_steps(150, until_alert=True)
+        status = self.monitor.status()
+        self.assertGreater(status["alert"]["confidence"], 0.5)
+        self.assertEqual(status["scores"][self.monitor.active_model]["correct"], 1)
+        self.assertIsNone(status["history"][0]["actual"])
+        self.monitor.accept()
+        self.run_steps(int(REPAIR_SECONDS / 0.2) + 2)
+        record = self.monitor.status()["history"][0]
+        self.assertEqual(record["outcome"], "Repaired")
+        self.assertEqual(record["actual"], "Press blockage")
+
     def test_long_healthy_run_has_no_alert(self):
         self.run_steps(6000, until_alert=True)
         self.assertIsNone(self.monitor.alert)
