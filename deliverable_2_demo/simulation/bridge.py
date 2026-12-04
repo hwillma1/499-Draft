@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from flask import Flask, jsonify, request
 from simulation.production_line import AppleJuiceProductionLine
 from simulation.ml_models import train_and_evaluate
-from simulation.monitor import FaultMonitor
+from simulation.monitor import DEFINITIONS, FaultMonitor
 from simulation.sensors import prime
 
 
@@ -31,6 +31,7 @@ last_simulation_error = None
 # Trained at startup from simulated runs (takes a little while)
 print("Training fault detection models...")
 models, evaluation = train_and_evaluate()
+evaluation["definitions"] = DEFINITIONS
 monitor = FaultMonitor(line, models, evaluation)
 primed = False
 
@@ -136,6 +137,7 @@ def inject_equipment_fault():
     # Validate severity
     allowed_severities = {
         0.00,
+        0.10,
         0.25,
         0.50,
         0.75,
@@ -151,7 +153,7 @@ def inject_equipment_fault():
             "success": False,
             "error": (
                 "Severity must be one of: "
-                "0.00, 0.25, 0.50, 0.75, 1.00"
+                "0.00, 0.10, 0.25, 0.50, 0.75, 1.00"
             )
         }), 400
 
@@ -278,6 +280,7 @@ def monitor_settings():
                 model=data.get("model"),
                 random_faults=data.get("random_faults"),
                 interval_s=data.get("interval_s"),
+                best_metric=data.get("best_metric"),
             )
     except (ValueError, TypeError) as error:
         return jsonify({"success": False, "error": str(error)}), 400

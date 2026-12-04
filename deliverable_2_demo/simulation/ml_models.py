@@ -16,8 +16,8 @@ from sklearn.tree import DecisionTreeClassifier
 from simulation.production_line import AppleJuiceProductionLine
 from simulation.sensors import SensorSuite, prime
 
-SEVERITIES = [0.25, 0.50, 0.75, 1.00]
-CONFIRM_STEPS = 5          # same prediction this many times before alerting
+SEVERITIES = [0.10, 0.25, 0.50, 0.75, 1.00]
+CONFIRM_STEPS = 12         # same prediction this many times before alerting
 STEP_SECONDS = 0.2         # real seconds per simulation step in the bridge
 FAULT_STEPS = 100
 

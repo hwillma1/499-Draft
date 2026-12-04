@@ -363,6 +363,7 @@ class AppleJuiceProductionLine:
         # Allowed fault severity levels
         allowed_severities = {
             0.00,
+            0.10,
             0.25,
             0.50,
             0.75,
@@ -376,7 +377,7 @@ class AppleJuiceProductionLine:
         ):
             raise ValueError(
                 "Severity must be one of: "
-                "0.00, 0.25, 0.50, 0.75, 1.00"
+                "0.00, 0.10, 0.25, 0.50, 0.75, 1.00"
             )
 
         self.active_faults[fault_code] = float(severity)

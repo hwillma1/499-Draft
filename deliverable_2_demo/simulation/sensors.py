@@ -60,18 +60,18 @@ class SensorSuite:
         )
 
         def flow(kg_or_l, per):
-            return max(0.0, kg_or_l / dt * per * (1.0 + noise(0, 0.04)))
+            return max(0.0, kg_or_l / dt * per * (1.0 + noise(0, 0.07)))
 
         self.window.append([
             flow(step["washer_kg"], 3600),
             flow(step["crusher_kg"], 3600),
-            30.0 + 16.0 * faults.get("CRUSHER_MOTOR_DEGRADATION", 0.0) + noise(0, 2.5),
+            30.0 + 16.0 * faults.get("CRUSHER_MOTOR_DEGRADATION", 0.0) + noise(0, 4.0),
             flow(step["press_kg"], 3600),
-            yield_ratio + noise(0, 0.025),
+            yield_ratio + noise(0, 0.04),
             flow(step["tank_out_l"], 60),
-            40.0 + 60.0 * faults.get("FILTER_CLOGGING", 0.0) + noise(0, 8.0),
-            step["temperature_c"] + noise(0, 1.5),
-            reported_pct - calculated_pct + noise(0, 0.6),
+            40.0 + 60.0 * faults.get("FILTER_CLOGGING", 0.0) + noise(0, 13.0),
+            step["temperature_c"] + noise(0, 2.4),
+            reported_pct - calculated_pct + noise(0, 0.9),
         ])
 
         return [sum(column) / len(self.window) for column in zip(*self.window)]
